@@ -19,6 +19,8 @@
 共振峰	Formant
 音强	Intensity
 脉冲	Pulses
+基频	Pitch
+语谱图	Spectrogram
 删除	Delete
 播放	Play
 绘制...	Draw...
@@ -46,8 +48,8 @@
 无法撤销	Cannot undo
 无法重做	Cannot redo
 0 (= 自动)	0 (= automatic)
-绘制声谱图到图像窗口：	Draw spectrogram to picture window:
+绘制语谱图到图像窗口：	Draw spectrogram to picture window:
 获取列标准差	Get column standard deviation
-最大候选音高数量	Max. number of candidates
+最大候选基频数量	Max. number of candidates
 批量重命名...	Batch rename...
 ● 录音中...	● Recording...
