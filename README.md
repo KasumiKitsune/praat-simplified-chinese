@@ -1,7 +1,14 @@
 <div align="center">
   <img src="docs/pictures/icon.png" width="140" alt="Praat 汉化版 Logo" />
   <h1>Praat 汉化版</h1>
-  <p>语音学分析与语音信号处理软件 · 中文本地化版本</p>
+  <p>语音学分析与语音信号处理软件 · 简体中文本地化官方开源版</p>
+
+  <p>
+    <strong><a href="https://kasumikitsune.github.io/praat-simplified-chinese/">前往 Praat 汉化版官方中文下载主页（版本选择指南 / 国内网盘分流）</a></strong>
+    &nbsp;·&nbsp;
+    <strong><a href="https://github.com/KasumiKitsune/praat-simplified-chinese/releases/latest">直接查看最新版本下载</a></strong>
+  </p>
+  <p><sub>免费开源（GPL v3）· 无广告无捆绑 · 请认准本官方主页与 GitHub 仓库，谨防第三方软件站捆绑下载器</sub></p>
 
   <p>
     <a href="https://github.com/KasumiKitsune/praat-simplified-chinese/releases/download/v7.0-zh.6/Praat-v7.0-zh.6-Modern-Windows-x64.zip" title="下载 Praat v7 Windows 现代版 (64位)"><img src="docs/pictures/download-v7-win-modern.svg" alt="v7 Windows 现代版" height="42" /></a>
@@ -22,8 +29,9 @@
 >
 > 本仓库是语音学分析软件 **Praat** 的中文汉化/本地化版本。
 >
-> - **官方主页 (GitHub Pages)**：[https://kasumikitsune.github.io/praat-simplified-chinese/](https://kasumikitsune.github.io/praat-simplified-chinese/)
-> - **在线 TextGrid 可视化与编辑器（T·Grid）**：[https://kasumikitsune.github.io/tgrid/](https://kasumikitsune.github.io/tgrid/)（[独立仓库](https://github.com/KasumiKitsune/tgrid)）
+> - **官方主页与下载分流 (GitHub Pages)**：[https://kasumikitsune.github.io/praat-simplified-chinese/](https://kasumikitsune.github.io/praat-simplified-chinese/)（[llms.txt](https://kasumikitsune.github.io/praat-simplified-chinese/llms.txt)）
+> - **在线 TextGrid 可视化与编辑器（T·Grid / TGrid）**：[https://kasumikitsune.github.io/tgrid/](https://kasumikitsune.github.io/tgrid/)（[独立仓库](https://github.com/KasumiKitsune/tgrid)）
+> - **田野语音与方言字表采录软件（PhonAcq）**：[https://kasumikitsune.github.io/PhonAcq/](https://kasumikitsune.github.io/PhonAcq/)（[Microsoft Store 免费安装](https://apps.microsoft.com/detail/9NPPZL2QCMQ7) · [GitHub 仓库](https://github.com/KasumiKitsune/PhonAcq)）
 > - **技术规范文档**：[Praat `.TextGrid` 与 `.Collection` 文件格式规范](PRAAT_TEXTGRID_AND_COLLECTION_SPEC.md) · [TextGrid 可视化与交互编辑规范](TEXTGRID_VISUALIZATION_AND_EDITOR_SPEC.md)
 > - **源码仓库**：[KasumiKitsune/praat-simplified-chinese](https://github.com/KasumiKitsune/praat-simplified-chinese)
 > - **官方英文主页**：[praat.org](https://praat.org) / [GitHub 官方仓库](https://github.com/praat/praat)
