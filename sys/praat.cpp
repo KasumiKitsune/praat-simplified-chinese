@@ -2508,8 +2508,13 @@ void praat_init (conststring32 title,
 
 	trace (U"creating the Picture window");
 	trace (U"before picture window shows: locale is ", Melder_peek8to32 (setlocale (LC_ALL, nullptr)));
-	if (! praatP.dontUsePictureWindow)
-		praat_picture_init (false);
+	if (! praatP.dontUsePictureWindow) {
+		#ifdef _WIN32
+			praat_picture_init (false);
+		#else
+			praat_picture_init (! praatP.commandLineOptions.hidePicture);
+		#endif
+	}
 	trace (U"after picture window shows: locale is ", Melder_peek8to32 (setlocale (LC_ALL, nullptr)));
 }
 
