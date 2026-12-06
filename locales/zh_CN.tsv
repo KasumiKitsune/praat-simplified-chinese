@@ -34,7 +34,7 @@
 	(0 = automatic; uses default CPU concurrency for speaker diarization)	（0 = 自动；默认使用系统推荐的 CPU 并发线程进行说话人分离）
 	(= all)	(= 全部)
 	(= auto)	(= 自动)
-	(Cannot show pitch contour. Zoom out or change bottom of pitch range in pitch settings.)	(无法显示音高曲线。请缩小窗口，或在音高设置中修改音高范围下限。)
+	(Cannot show pitch contour. Zoom out or change bottom of pitch range in pitch settings.)	(无法显示基频曲线。请缩小窗口，或在基频设置中修改基频范围下限。)
 	(Customize menu commands and action buttons)	（自定义菜单命令与动作按钮）
 	(Requires restarting Praat to take effect)	(需重启 Praat 后生效)
 	(To see the analyses, zoom in to at most 	(要查看分析，请放大至最多
@@ -59,14 +59,14 @@
 	(you have standard time step settings, see Analyse menu)	（您的时间步长设置为标准值，详见“分析”菜单）
 	(you have standard time step settings; see Analysis menu)	（您的时间步长设置为标准值；详见“分析”菜单）
 	(your "time step strategy" has its standard value: automatic)	（您的 "时间步长策略" 具有标准值：自动）
-	(your current pitch analysis method is indeed filtered autocorrelation)	（您当前的音高分析方法确为：滤波自相关）
-	(your current pitch analysis method is indeed filtered cross-correlation)	（您当前的音高分析方法确为：滤波互相关）
-	(your current pitch analysis method is indeed raw autocorrelation)	（您当前的音高分析方法确为：原始自相关）
-	(your current pitch analysis method is indeed raw cross-correlation)	（您当前的音高分析方法确为：原始互相关）
+	(your current pitch analysis method is indeed filtered autocorrelation)	（您当前的基频分析方法确为：滤波自相关）
+	(your current pitch analysis method is indeed filtered cross-correlation)	（您当前的基频分析方法确为：滤波互相关）
+	(your current pitch analysis method is indeed raw autocorrelation)	（您当前的基频分析方法确为：原始自相关）
+	(your current pitch analysis method is indeed raw cross-correlation)	（您当前的基频分析方法确为：原始互相关）
 	(zoom in to see the samples)	（放大以查看采样）
 	(zoom out to see the data)	（缩小以查看数据）
-	(“auto” means ‘same as pitch floor and ceiling’)	(“auto” 表示“与音高下限和上限相同”)
-	(“auto” means ‘same as pitch floor and top’)	(“auto” 表示“与音高下限和顶部相同”)
+	(“auto” means ‘same as pitch floor and ceiling’)	(“auto” 表示“与基频下限和上限相同”)
+	(“auto” means ‘same as pitch floor and top’)	(“auto” 表示“与基频下限和顶部相同”)
 	) already exists, but it is not an interval tier.	）已存在，但它不是一个区间层。
 	) does not match length of string (	）与字符串长度不匹配（
 	) exceeds my number of tiers (	）超过了此对象的层数（
@@ -87,16 +87,16 @@
 	- Draw TextGrid to picture window:	- 绘制 TextGrid 到图像窗口：
 	- Draw formants to picture window:	- 绘制共振峰到图像窗口：
 	- Draw intensity to picture window:	- 绘制音强到图像窗口：
-	- Draw pitch to picture window:	- 绘制音高到图像窗口：
+	- Draw pitch to picture window:	- 绘制基频到图像窗口：
 	- Draw pulses to picture window:	- 绘制脉冲到图像窗口：
 	- Draw sound to picture window:	- 绘制声音到图像窗口：
-	- Draw spectogram to picture window:	- 绘制声谱图到图像窗口：
+	- Draw spectogram to picture window:	- 绘制语谱图到图像窗口：
 	- Edit duration:	- 编辑时长：
 	- Edit pitch:	- 编辑音高：
 	- Extract TextGrid to objects window:	- 提取 TextGrid 到对象窗口：
 	- Extract formants to objects window:	- 提取共振峰到对象窗口：
 	- Extract intensity to objects window:	- 提取音强到对象窗口：
-	- Extract pitch to objects window:	- 提取音高到对象窗口：
+	- Extract pitch to objects window:	- 提取基频到对象窗口：
 	- Extract pulses to objects window:	- 提取脉冲到对象窗口：
 	- Extract sound to objects window:	- 提取声音到对象窗口：
 	- Extract spectrum:	- 提取频谱：
@@ -109,22 +109,22 @@
 	- Modify spectrum:	- 修改频谱：
 	- Modify tier:	- 修改层：
 	- Modify whole pitch:	- 修改全部音高：
-	- Pitch methods and settings:	- 音高方法与设置：
+	- Pitch methods and settings:	- 基频方法与设置：
 	- Pulses settings:	- 脉冲设置：
 	- Query formants:	- 查询共振峰：
 	- Query intensity:	- 查询音强：
 	- Query interval:	- 查询区间：
-	- Query pitch:	- 查询音高：
+	- Query pitch:	- 查询基频：
 	- Query pulses:	- 查询脉冲：
 	- Query selected pulses and sound:	- 查询所选脉冲与声音：
 	- Query selected pulses:	- 查询所选脉冲：
 	- Query selection:	- 查询选择：
 	- Query sound:	- 查询声音：
-	- Query spectrogram:	- 查询声谱图：
+	- Query spectrogram:	- 查询语谱图：
 	- Save TextGrid to disk:	- 保存 TextGrid 至磁盘：
 	- Save sound to disk:	- 保存声音到磁盘：
 	- Select by TextGrid:	- 按 TextGrid 选择：
-	- Select by pitch:	- 按音高选择：
+	- Select by pitch:	- 按基频选择：
 	- Select by sound:	- 按声音选择：
 	- Select by spectrum:	- 按频谱选择：
 	- Select frequency:	- 选择频率：
@@ -486,16 +486,16 @@
 	Advanced candidate drawing settings...	高级候选项绘制设置...
 	Advanced formant settings	高级共振峰设置
 	Advanced formant settings...	高级共振峰设置...
-	Advanced pitch settings	高级音高设置
-	Advanced pitch settings (filtered AC and CC)	高级音高设置 (滤波自相关与互相关)
-	Advanced pitch settings (filtered AC and CC)...	高级音高设置 (滤波自相关与互相关)...
-	Advanced pitch settings (raw AC and CC)	高级音高设置 (原始自相关与互相关)
-	Advanced pitch settings (raw AC and CC)...	高级音高设置 (原始自相关与互相关)...
-	Advanced pitch settings...	高级音高设置...
+	Advanced pitch settings	高级基频设置
+	Advanced pitch settings (filtered AC and CC)	高级基频设置 (滤波自相关与互相关)
+	Advanced pitch settings (filtered AC and CC)...	高级基频设置 (滤波自相关与互相关)...
+	Advanced pitch settings (raw AC and CC)	高级基频设置 (原始自相关与互相关)
+	Advanced pitch settings (raw AC and CC)...	高级基频设置 (原始自相关与互相关)...
+	Advanced pitch settings...	高级基频设置...
 	Advanced pulses settings	高级脉冲设置
 	Advanced pulses settings...	高级脉冲设置...
-	Advanced spectrogram settings	高级声谱图设置
-	Advanced spectrogram settings...	高级声谱图设置...
+	Advanced spectrogram settings	高级语谱图设置
+	Advanced spectrogram settings...	高级语谱图设置...
 	After match criterion	匹配后准则
 	Algorithm parameters	算法参数
 	Align eigenvectors	对齐特征向量
@@ -1240,7 +1240,7 @@
 	Draw path...	绘制路径...
 	Draw phases...	绘制相位...
 	Draw phonation	绘制发声
-	Draw pitch to picture window:	绘制音高到图像窗口：
+	Draw pitch to picture window:	绘制基频到图像窗口：
 	Draw poles...	绘制极点...
 	Draw pulses to picture window:	绘制脉冲到图像窗口：
 	Draw ratio regression...	绘制比率回归...
@@ -1279,9 +1279,9 @@
 	Draw sigma ellipse...	绘制西格玛椭圆...
 	Draw sigma ellipses...	绘制西格玛椭圆...
 	Draw sound to picture window:	绘制声音到图像窗口：
-	Draw spectogram to picture window:	绘制声谱图到图像窗口：
-	Draw spectrogram to picture window	绘制声谱图到图像窗口
-	Draw spectrogram to picture window:	绘制声谱图到图像窗口：
+	Draw spectogram to picture window:	绘制语谱图到图像窗口：
+	Draw spectrogram to picture window	绘制语谱图到图像窗口
+	Draw spectrogram to picture window:	绘制语谱图到图像窗口：
 	Draw spectrum (slice)...	绘制频谱（切片）...
 	Draw spectrum at nearest time slice...	绘制最近时间切片的频谱...
 	Draw splines	绘制样条
@@ -1319,9 +1319,9 @@
 	Draw visible formant contour...	绘制可见共振峰曲线...
 	Draw visible intensity contour	绘制可见音强曲线
 	Draw visible intensity contour...	绘制可见音强曲线...
-	Draw visible pitch contour	绘制可见音高曲线
-	Draw visible pitch contour and TextGrid...	绘制可见音高曲线与 TextGrid...
-	Draw visible pitch contour...	绘制可见音高曲线...
+	Draw visible pitch contour	绘制可见基频曲线
+	Draw visible pitch contour and TextGrid...	绘制可见基频曲线与 TextGrid...
+	Draw visible pitch contour...	绘制可见基频曲线...
 	Draw visible pulses	绘制可见脉冲
 	Draw visible pulses...	绘制可见脉冲...
 	Draw visible sound	绘制可见声音
@@ -1540,7 +1540,7 @@
 	Extract part...	提取部分...
 	Extract phonation -	提取发声 -
 	Extract pitch tier	提取音高层
-	Extract pitch to objects window:	提取音高到对象窗口：
+	Extract pitch to objects window:	提取基频到对象窗口：
 	Extract pooled within-groups SSCP	提取合并组内 SSCP
 	Extract power1 tier	提取功率 1 层
 	Extract power2 tier	提取功率 2 层
@@ -1609,10 +1609,10 @@
 	Extract user dictionary	提取用户词典
 	Extract visible formant contour	提取可见共振峰曲线
 	Extract visible intensity contour	提取可见音强曲线
-	Extract visible pitch contour	提取可见音高曲线
+	Extract visible pitch contour	提取可见基频曲线
 	Extract visible pulses	提取可见脉冲
 	Extract visible sound	提取可见声音
-	Extract visible spectrogram	提取可见声谱图
+	Extract visible spectrogram	提取可见语谱图
 	Extract voicing amplitude tier	提取浊音化振幅层
 	Extract waveforms as Sound	将波形提取为声音
 	Extract weights...	提取权重...
@@ -2083,7 +2083,7 @@
 	Get maximum distance	获取最大距离
 	Get maximum intensity	获取最大音强
 	Get maximum number of formants	获取最大共振峰数量
-	Get maximum pitch	获取最大音高
+	Get maximum pitch	获取最大基频
 	Get maximum...	获取最大值...
 	Get mean	获取均值
 	Get mean (curve)...	获取平均值 (曲线)...
@@ -2101,7 +2101,7 @@
 	Get minimum number correct...	获取最少正确数...
 	Get minimum number of formants	获取最小共振峰数量
 	Get minimum number of singular values...	获取最少奇异值个数...
-	Get minimum pitch	获取最小音高
+	Get minimum pitch	获取最小基频
 	Get minimum...	获取最小值...
 	Get model value at time...	获取指定时间处的模型值...
 	Get model value at x...	获取 x 处的模型值...
@@ -2208,7 +2208,7 @@
 	Get phoneme set name	获取音素集名称
 	Get phonemes from text (space-separated)...	根据文本获取音素 (空格分隔)...
 	Get phonemes from text...	根据文本获取音素...
-	Get pitch	获取音高
+	Get pitch	获取基频
 	Get pitch at time...	获取指定时间音高...
 	Get point (x)...	获取点 (x)...
 	Get point (y)...	获取点 (y)...
@@ -2507,7 +2507,7 @@
 	Horizontal wc to mm...	水平 wc 转毫米...
 	Horizontal world coordinates to mm...	水平世界坐标转毫米...
 	Horizontal world coordinates to mm... || Horizontal wc to mm...	水平世界坐标转毫米... || 水平 wc 转毫米...
-	How to choose a pitch analysis method	如何选择音高分析方法
+	How to choose a pitch analysis method	如何选择基频分析方法
 	How to find a path through the candidates...	如何确定最终音高路径...
 	How to find the candidates...	如何寻找候选音高...
 	How to preprocess the sound...	如何预处理声音...
@@ -2621,8 +2621,8 @@
 	IntervalTier: Get starting points	区间层：获取起点
 	Into TextGrid	转为 TextGrid
 	Intro	简介
-	Intro 3.2. Configuring the spectrogram	Intro 3.2. 配置声谱图
-	Intro 4.2. Configuring the pitch contour	Intro 4.2. 配置音高曲线
+	Intro 3.2. Configuring the spectrogram	Intro 3.2. 配置语谱图
+	Intro 4.2. Configuring the pitch contour	Intro 4.2. 配置基频曲线
 	Intro 5.2. Configuring the formant contours	Intro 5.2. 配置共振峰曲线
 	Intro 6.2. Configuring the intensity contour	Intro 6.2. 配置音强曲线
 	Invert colours	反转颜色
@@ -2847,8 +2847,8 @@
 	Matrix: To Sound (mono)	矩阵：转为声音 (mono)
 	Max concurrent threads:	最大并发线程数：
 	Max viewable part (seconds):	长音频最大可视时长 (秒)：
-	Max. number of candidates	最大候选音高数量
-	Max. number of candidates (Hz)	最大候选音高数量
+	Max. number of candidates	最大候选基频数量
+	Max. number of candidates (Hz)	最大候选基频数量
 	Max. number of subharmonics	最大次谐波数量
 	Max. number of threads	最大线程数
 	Max. number of threads for diarization	说话人日志最大线程数
@@ -2944,8 +2944,8 @@
 	Move cursor by...	移动光标 (偏移量)...
 	Move cursor to	移动光标到
 	Move cursor to end of selection	移动光标到选择终点
-	Move cursor to maximum pitch	移动光标到最大音高
-	Move cursor to minimum pitch	移动光标到最小音高
+	Move cursor to maximum pitch	移动光标到最大基频
+	Move cursor to minimum pitch	移动光标到最小基频
 	Move cursor to nearest peak	移动光标至最近峰值
 	Move cursor to nearest zero crossing	移动光标到最近的零交叉点
 	Move cursor to start of selection	移动光标到选择起点
@@ -3063,7 +3063,7 @@
 	Not recording.	未在录音。
 	Note that you can include many special functions in your formula,	请注意，您可以在公式中包含许多特殊函数，
 	Note: UTF-8 is recommended for modern cross-platform multilingual compatibility.	提示：推荐使用 UTF-8 编码，以获得最佳跨平台多语言兼容性。
-	Note: the pitch floor is taken from the pitch settings.	注：音高下限取自音高设置。
+	Note: the pitch floor is taken from the pitch settings.	注：基频下限取自基频设置。
 	Note: this setting works for the next long sound file that you open,	注意：此设置仅对下一次打开的长音频文件生效，
 	Number of bins	分箱数
 	Number of bins:	分箱数：
@@ -3177,8 +3177,8 @@
 	Paint rectangle...	填充矩形...
 	Paint rounded rectangle...	填充圆角矩形...
 	Paint surface...	绘制表面...
-	Paint visible spectrogram	绘制可见声谱图
-	Paint visible spectrogram...	绘制可见声谱图...
+	Paint visible spectrogram	绘制可见语谱图
+	Paint visible spectrogram...	绘制可见语谱图...
 	Paint weights...	绘制权重...
 	Paint where...	着色于指定条件...
 	Paint...	绘制...
@@ -3231,42 +3231,42 @@
 	Picture window help	图像窗口帮助
 	Picture window:	图像窗口：
 	Pink	粉红
-	Pitch	音高
+	Pitch	基频
 	Pitch & TextTier to PitchTier	音高与时间点层转为音高层
 	Pitch (Hz)	音高 (Hz)
 	Pitch (ac)...	音高 (自相关法 ac)...
 	Pitch (cc)...	音高 (互相关法 cc)...
-	Pitch analysis method is filtered autocorrelation	音高分析方法为滤波自相关
-	Pitch analysis method is filtered cross-correlation	音高分析方法为滤波互相关
-	Pitch analysis method is raw autocorrelation	音高分析方法为原始自相关
-	Pitch analysis method is raw cross-correlation	音高分析方法为原始互相关
-	Pitch ceiling (Hz)	音高上限 (Hz)
+	Pitch analysis method is filtered autocorrelation	基频分析方法为滤波自相关
+	Pitch analysis method is filtered cross-correlation	基频分析方法为滤波互相关
+	Pitch analysis method is raw autocorrelation	基频分析方法为原始自相关
+	Pitch analysis method is raw cross-correlation	基频分析方法为原始互相关
+	Pitch ceiling (Hz)	基频上限 (Hz)
 	Pitch ceiling (Hz):	基频上限（Hz）：
-	Pitch floor (Hz)	音高下限 (Hz)
+	Pitch floor (Hz)	基频下限 (Hz)
 	Pitch floor (Hz):	基频下限（Hz）：
-	Pitch floor and ceiling (Hz)	音高下限与上限 (Hz)
-	Pitch floor and ceiling (Hz):	音高下限与上限 (Hz)：
-	Pitch floor and top (Hz)	音高下限与顶部 (Hz)
-	Pitch floor and top (Hz):	音高下限与顶部 (Hz)：
+	Pitch floor and ceiling (Hz)	基频下限与上限 (Hz)
+	Pitch floor and ceiling (Hz):	基频下限与上限 (Hz)：
+	Pitch floor and top (Hz)	基频下限与顶部 (Hz)
+	Pitch floor and top (Hz):	基频下限与顶部 (Hz)：
 	Pitch help	音高帮助
 	Pitch info	音高信息
-	Pitch listing	音高列表
-	Pitch measurement parameters	音高测量参数
-	Pitch methods and settings:	音高分析方法与设置：
-	Pitch range (Hz)	音高范围 (Hz)
-	Pitch range (Hz):	音高范围 (Hz)：
+	Pitch listing	基频列表
+	Pitch measurement parameters	基频测量参数
+	Pitch methods and settings:	基频分析方法与设置：
+	Pitch range (Hz)	基频范围 (Hz)
+	Pitch range (Hz):	基频范围 (Hz)：
 	Pitch range factor	音高范围因子
-	Pitch settings	音高设置
-	Pitch settings (filtered autocorrelation)...	音高设置 (滤波自相关)...
-	Pitch settings (filtered cross-correlation)...	音高设置 (滤波互相关)...
-	Pitch settings (raw autocorrelation)...	音高设置 (原始自相关)...
-	Pitch settings (raw cross-correlation)...	音高设置 (原始互相关)...
-	Pitch settings for the filtered autocorrelation method	滤波自相关法音高设置
-	Pitch settings for the filtered cross-correlation method	滤波互相关法音高设置
-	Pitch settings for the raw autocorrelation method	原始自相关法音高设置
-	Pitch settings for the raw cross-correlation method	原始互相关法音高设置
-	Pitch settings...	音高设置...
-	Pitch:	音高：
+	Pitch settings	基频设置
+	Pitch settings (filtered autocorrelation)...	基频设置 (滤波自相关)...
+	Pitch settings (filtered cross-correlation)...	基频设置 (滤波互相关)...
+	Pitch settings (raw autocorrelation)...	基频设置 (原始自相关)...
+	Pitch settings (raw cross-correlation)...	基频设置 (原始互相关)...
+	Pitch settings for the filtered autocorrelation method	滤波自相关法基频设置
+	Pitch settings for the filtered cross-correlation method	滤波互相关法基频设置
+	Pitch settings for the raw autocorrelation method	原始自相关法基频设置
+	Pitch settings for the raw cross-correlation method	原始互相关法基频设置
+	Pitch settings...	基频设置...
+	Pitch:	基频：
 	Pitch: Draw	音高：绘制
 	Pitch: Draw erb	音高：绘制 ERB 尺度
 	Pitch: Draw logarithmic	音高：绘制对数尺度
@@ -3546,7 +3546,7 @@
 	Query interval tier	查询区间层
 	Query interval:	查询区间：
 	Query phonation -	查询发声 -
-	Query pitch:	查询音高：
+	Query pitch:	查询基频：
 	Query point tier	查询点层
 	Query pulses:	查询脉冲：
 	Query quefrency domain	查询倒频域
@@ -3558,7 +3558,7 @@
 	Query selected pulses:	查询选定脉冲：
 	Query selection:	查询选择部分：
 	Query sound:	查询声音：
-	Query spectrogram:	查询声谱图：
+	Query spectrogram:	查询语谱图：
 	Query structure	查询结构
 	Query time domain	查询时间域
 	Query time domains	查询时间域
@@ -4092,7 +4092,7 @@
 	Select all	全选
 	Select biases...	选择偏置...
 	Select by TextGrid:	根据 TextGrid 选择：
-	Select by pitch:	根据音高选择：
+	Select by pitch:	根据基频选择：
 	Select by sound:	根据声音选择：
 	Select by spectrum:	按频谱选择：
 	Select candidates:	选择候选项：
@@ -4263,10 +4263,10 @@
 	Show number of	显示编号
 	Show one file as code...	将单个文件显示为代码...
 	Show one vowel mark...	显示单个元音标记...
-	Show pitch	显示音高
+	Show pitch	显示基频
 	Show progress info	显示进度信息
 	Show pulses	显示脉冲
-	Show spectrogram	显示声谱图
+	Show spectrogram	显示语谱图
 	Show vowel marks from Table file...	从表格文件显示元音标记...
 	Signal outside time domain is...	时域外的信号视为...
 	Significance level	显著性水平 (alpha)
@@ -4451,17 +4451,17 @@
 	Speckle...	绘制散点图...
 	Spectral slice	频谱切片
 	Spectral tilt	频谱倾斜
-	Spectrogram	声谱图
-	Spectrogram analysis settings	声谱图分析设置
-	Spectrogram analysis settings:	声谱图分析设置：
-	Spectrogram colour settings	声谱图颜色设置
-	Spectrogram colour settings...	声谱图颜色设置...
-	Spectrogram help	声谱图帮助
-	Spectrogram info	声谱图信息
-	Spectrogram settings	声谱图设置
-	Spectrogram settings...	声谱图设置...
-	Spectrogram view settings	声谱图显示设置
-	Spectrogram view settings:	声谱图视图设置：
+	Spectrogram	语谱图
+	Spectrogram analysis settings	语谱图分析设置
+	Spectrogram analysis settings:	语谱图分析设置：
+	Spectrogram colour settings	语谱图颜色设置
+	Spectrogram colour settings...	语谱图颜色设置...
+	Spectrogram help	语谱图帮助
+	Spectrogram info	语谱图信息
+	Spectrogram settings	语谱图设置
+	Spectrogram settings...	语谱图设置...
+	Spectrogram view settings	语谱图显示设置
+	Spectrogram view settings:	语谱图视图设置：
 	Spectrogram: Formula	声谱图：公式
 	Spectrogram: Formula...	声谱图：公式...
 	Spectrogram: Get power at (time, frequency)	声谱图：获取指定时间与频率功率
@@ -5346,10 +5346,10 @@
 	Vowel marks from fixed set...	从固定集合显示元音标记...
 	Vowel marks...	元音标记...
 	WARNING: This command induces very specific behaviour 	警告：此命令会产生非常特定的行为
-	WARNING: your current pitch analysis method is filtered autocorrelation!	警告：您当前的音高分析方法为滤波自相关！
-	WARNING: your current pitch analysis method is filtered cross-correlation!	警告：您当前的音高分析方法为滤波互相关！
-	WARNING: your current pitch analysis method is raw autocorrelation!	警告：您当前的音高分析方法为原始自相关！
-	WARNING: your current pitch analysis method is raw cross-correlation!	警告：您当前的音高分析方法为原始互相关！
+	WARNING: your current pitch analysis method is filtered autocorrelation!	警告：您当前的基频分析方法为滤波自相关！
+	WARNING: your current pitch analysis method is filtered cross-correlation!	警告：您当前的基频分析方法为滤波互相关！
+	WARNING: your current pitch analysis method is raw autocorrelation!	警告：您当前的基频分析方法为原始自相关！
+	WARNING: your current pitch analysis method is raw cross-correlation!	警告：您当前的基频分析方法为原始互相关！
 	Ward's minimum variance method	Ward 最小方差法
 	Warning	警告
 	Warning 1:  for formant analysis, use "To Formant" instead.	警告 1：共振峰分析请改用“转为共振峰”。
@@ -5608,9 +5608,9 @@
 	left Columns	左列
 	left Frequency range (Hz)	左声道频率范围 (Hz)
 	left Horizontal range	左侧水平范围
-	left Pitch floor and ceiling (Hz)	左侧音高下限与上限 (Hz)
-	left Pitch floor and top (Hz)	左侧音高下限与顶部 (Hz)
-	left Pitch range (Hz)	左侧音高范围 (Hz)
+	left Pitch floor and ceiling (Hz)	左侧基频下限与上限 (Hz)
+	left Pitch floor and top (Hz)	左侧基频下限与顶部 (Hz)
+	left Pitch range (Hz)	左侧基频范围 (Hz)
 	left Row 1	左 第 1 行
 	left Row 2	左 第 2 行
 	left Start time	左开始时间
@@ -5688,9 +5688,9 @@
 	right End time (s)	右结束时间 (s)
 	right Frequency range (Hz)	右声道频率范围 (Hz)
 	right Horizontal range	右侧水平范围
-	right Pitch floor and ceiling (Hz)	右侧音高下限与上限 (Hz)
-	right Pitch floor and top (Hz)	右侧音高下限与顶部 (Hz)
-	right Pitch range (Hz)	右侧音高范围 (Hz)
+	right Pitch floor and ceiling (Hz)	右侧基频下限与上限 (Hz)
+	right Pitch floor and top (Hz)	右侧基频下限与顶部 (Hz)
+	right Pitch range (Hz)	右侧基频范围 (Hz)
 	right Row 1	右 第 1 行
 	right Row 2	右 第 2 行
 	right Vertical range	右侧垂直范围
@@ -5783,7 +5783,7 @@
 	▼ Draw pitch to picture window:	▼ 将基频绘制到图像窗口：
 	▼ Draw pulses to picture window:	▼ 将脉冲绘制到图像窗口：
 	▼ Draw sound to picture window:	▼ 将声音绘制到图像窗口：
-	▼ Draw spectogram to picture window:	▼ 将声谱图绘制到图像窗口：
+	▼ Draw spectogram to picture window:	▼ 将语谱图绘制到图像窗口：
 	▼ Edit duration:	▼ 编辑时长：
 	▼ Edit pitch:	▼ 编辑基频：
 	▼ Extract TextGrid to objects window:	▼ 将 TextGrid 提取到对象窗口：
@@ -5813,7 +5813,7 @@
 	▼ Query pulses:	▼ 查询脉冲：
 	▼ Query selection:	▼ 查询选区：
 	▼ Query sound:	▼ 查询声音：
-	▼ Query spectrogram:	▼ 查询声谱图：
+	▼ Query spectrogram:	▼ 查询语谱图：
 	▼ Query visible part:	▼ 查询可见部分：
 	▼ Save TextGrid to disk:	▼ 将 TextGrid 保存到磁盘：
 	▼ Save sound to disk:	▼ 将声音保存到磁盘：

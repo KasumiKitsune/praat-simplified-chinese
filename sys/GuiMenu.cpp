@@ -352,8 +352,16 @@ void GuiMenu_empty (GuiMenu me) {
 }
 
 #if cocoa
+	@interface GuiCocoaMenuButton ()
+	- (BOOL) isWindowMenuBarButton;
+	- (void) setWindowMenuBarButton: (BOOL) isMenuBarButton;
+	- (BOOL) isRightAlignedHelpButton;
+	- (void) setRightAlignedHelpButton: (BOOL) isRightAligned;
+	@end
 	@implementation GuiCocoaMenuButton {
 		GuiMenu d_userData;
+		BOOL d_isWindowMenuBarButton;
+		BOOL d_isRightAlignedHelpButton;
 	}
 	- (void) dealloc {   // override
 		GuiMenu me = d_userData;
@@ -367,6 +375,18 @@ void GuiMenu_empty (GuiMenu me) {
 	- (void) setUserData: (GuiThing) userData {
 		Melder_assert (userData == nullptr || Thing_isa (userData, classGuiMenu));
 		d_userData = static_cast <GuiMenu> (userData);
+	}
+	- (BOOL) isWindowMenuBarButton {
+		return d_isWindowMenuBarButton;
+	}
+	- (void) setWindowMenuBarButton: (BOOL) isMenuBarButton {
+		d_isWindowMenuBarButton = isMenuBarButton;
+	}
+	- (BOOL) isRightAlignedHelpButton {
+		return d_isRightAlignedHelpButton;
+	}
+	- (void) setRightAlignedHelpButton: (BOOL) isRightAligned {
+		d_isRightAlignedHelpButton = isRightAligned;
 	}
 	@end
 	@implementation GuiCocoaMenu {
@@ -386,6 +406,69 @@ void GuiMenu_empty (GuiMenu me) {
 		d_userData = static_cast <GuiMenu> (userData);
 	}
 	@end
+
+	static integer _GuiCocoaMenu_measureButtonWidth (NSString *nsTitle, NSButton *button) {
+		constexpr integer kMinimumWidth = 44;
+		if (! nsTitle || [nsTitle length] == 0)
+			return kMinimumWidth;
+		NSFont *font = ( button ? [button font] : nil );
+		if (! font)
+			font = [NSFont systemFontOfSize: [NSFont systemFontSize]];
+		if (! font)
+			return kMinimumWidth;
+		const NSSize size = [nsTitle sizeWithAttributes: @{ NSFontAttributeName: font }];
+		const integer width = (integer) ceil ((double) size.width) + 24;
+		return width < kMinimumWidth ? kMinimumWidth : width;
+	}
+
+	static void _GuiCocoaMenu_relayoutWindowMenuBar (GuiWindow window) {
+		if (! window || ! window -> d_widget)
+			return;
+		if (! [(NSView *) window -> d_widget   isKindOfClass: [NSView class]])
+			return;
+		NSView *parentView = (NSView *) window -> d_widget;
+		const NSRect parentRect = [parentView frame];
+		const integer parentWidth = (integer) parentRect.size.width;
+		const integer parentHeight = (integer) parentRect.size.height;
+		constexpr integer height = 35 /*25*/;
+		const integer y = parentHeight + 1 - height;
+
+		integer leftX = -1;
+		GuiCocoaMenuButton *helpButton = nil;
+		for (NSView *subview in [parentView subviews]) {
+			if (! [subview isKindOfClass: [GuiCocoaMenuButton class]])
+				continue;
+			GuiCocoaMenuButton *button = (GuiCocoaMenuButton *) subview;
+			if (! [button isWindowMenuBarButton])
+				continue;
+			if ([button isRightAlignedHelpButton]) {
+				helpButton = button;
+				continue;
+			}
+			NSString *nsTitle = [[button menu] title];
+			if (! nsTitle || [nsTitle length] == 0)
+				nsTitle = [button title];
+			const integer width = _GuiCocoaMenu_measureButtonWidth (nsTitle, button);
+			const NSRect frame = { { (CGFloat) leftX, (CGFloat) y }, { (CGFloat) width, (CGFloat) height } };
+			[button setFrame: frame];
+			leftX += width - 1;
+		}
+		window -> d_menuBarWidth = (int) leftX;
+
+		if (helpButton) {
+			NSString *nsTitle = [[helpButton menu] title];
+			if (! nsTitle || [nsTitle length] == 0)
+				nsTitle = [helpButton title];
+			const integer helpWidth = _GuiCocoaMenu_measureButtonWidth (nsTitle, helpButton);
+			integer helpX = parentWidth + 1 - helpWidth;
+			if (helpX < leftX)
+				helpX = leftX;
+			if (helpX < 0)
+				helpX = 0;
+			const NSRect frame = { { (CGFloat) helpX, (CGFloat) y }, { (CGFloat) helpWidth, (CGFloat) height } };
+			[helpButton setFrame: frame];
+		}
+	}
 #endif
 
 GuiMenu GuiMenu_createInWindow (GuiWindow window, conststring32 title, uint32 flags) {
@@ -449,22 +532,28 @@ GuiMenu GuiMenu_createInWindow (GuiWindow window, conststring32 title, uint32 fl
 				Install the menu at the top of a window.
 				Menu title positioning information is maintained in that GuiWindow.
 			*/
+			const bool isHelpMenu = Melder_equ (title, U"Help");
 			NSRect parentRect = [(NSView *) window -> d_widget   frame];   // this is the window's top form
-			const integer parentWidth = parentRect.size.width, parentHeight = parentRect.size.height;
+			const integer parentWidth = (integer) parentRect.size.width, parentHeight = (integer) parentRect.size.height;
 			if (window -> d_menuBarWidth == 0)
 				window -> d_menuBarWidth = -1;
-			const integer width = 18 + 7 * Melder_length (translatedTitle), height = 35 /*25*/;
+			NSString *nsTitle = (NSString *) Melder_peek32toCfstring (translatedTitle);
+			const integer width = _GuiCocoaMenu_measureButtonWidth (nsTitle, nil), height = 35 /*25*/;
 			integer x = window -> d_menuBarWidth, y = parentHeight + 1 - height;
 			NSUInteger resizingMask = NSViewMinYMargin;
-			if (Melder_equ (title, U"Help")) {
+			if (isHelpMenu) {
 				x = parentWidth + 1 - width;
+				if (x < window -> d_menuBarWidth)
+					x = window -> d_menuBarWidth;
+				if (x < 0)
+					x = 0;
 				resizingMask |= NSViewMinXMargin;
-			} else {
-				window -> d_menuBarWidth += width - 1;
 			}
 			NSRect rect = { { (CGFloat) x, (CGFloat) y }, { (CGFloat) width, (CGFloat) height } };
 			my d_cocoaMenuButton = [[GuiCocoaMenuButton alloc]
 					initWithFrame: rect   pullsDown: YES];
+			[my d_cocoaMenuButton   setWindowMenuBarButton: YES];
+			[my d_cocoaMenuButton   setRightAlignedHelpButton: isHelpMenu ? YES : NO];
 			[my d_cocoaMenuButton   setAutoenablesItems: NO];
 			[my d_cocoaMenuButton   setBezelStyle: NSShadowlessSquareBezelStyle];
 			[my d_cocoaMenuButton   setImagePosition: NSImageAbove];   // this centers the text
@@ -492,7 +581,8 @@ GuiMenu GuiMenu_createInWindow (GuiWindow window, conststring32 title, uint32 fl
 			*/
 			[my d_cocoaMenuButton   setMenu: my d_cocoaMenu];   // the button will retain the menu...
 			[my d_cocoaMenu   release];   // ... so we can release the menu already (before even returning it!)
-			[my d_cocoaMenuButton   setTitle: (NSString *) Melder_peek32toCfstring (translatedTitle)];
+			[my d_cocoaMenuButton   setTitle: nsTitle];
+			_GuiCocoaMenu_relayoutWindowMenuBar (window);
 		}
 	#endif
 
@@ -719,8 +809,11 @@ void GuiMenu_setTitle (GuiMenu me, conststring32 title /* cattable */) {
 			[my d_cocoaMenuItem   setTitle: string];
 		if (my d_menuItem && my d_menuItem -> d_widget)
 			[(NSMenuItem *) my d_menuItem -> d_widget   setTitle: string];
-		if (my d_cocoaMenuButton)
+		if (my d_cocoaMenuButton) {
 			[my d_cocoaMenuButton   setTitle: (NSString *) Melder_peek32toCfstring (cascadeTitle)];
+			if ([my d_cocoaMenuButton isWindowMenuBarButton] && my d_parent && Thing_isa (my d_parent, classGuiWindow))
+				_GuiCocoaMenu_relayoutWindowMenuBar (static_cast <GuiWindow> (my d_parent));
+		}
 	#endif
 }
 
